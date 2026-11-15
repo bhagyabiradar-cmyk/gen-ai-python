@@ -1,0 +1,31 @@
+from textblob import TextBlob
+
+comments = [
+    "Your content is amazing!",
+    "I hate this post",
+    "Nice picture",
+    "Worst video ever",
+    "You are looking beautiful!",
+    "This is okay"
+]
+
+print("INSTAGRAM COMMENT SENTIMENT ANALYZER")
+print("------------------------------------")
+
+for comment in comments:
+
+    analysis = TextBlob(comment)
+    score = analysis.sentiment.polarity
+
+    if score > 0:
+        result = "Positive 😊"
+
+    elif score < 0:
+        result = "Negative 😡"
+
+    else:
+        result = "Neutral 😐"
+
+    print("\nComment:", comment)
+    print("Sentiment:", result)
+    print("Score:", score)
